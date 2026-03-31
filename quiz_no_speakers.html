@@ -1,0 +1,246 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{max-width:720px;margin:0 auto;padding:1.5rem 1rem;font-family:'Sarabun',Tahoma,sans-serif;}
+.hdr{text-align:center;margin-bottom:2rem;}
+.logo-bar{display:flex;align-items:center;justify-content:center;gap:28px;margin-bottom:.8rem;}
+.ptitle{background:linear-gradient(135deg,#5B9BD5,#3A7FBF);color:#fff;border-radius:10px;padding:1rem 1.5rem;margin-bottom:.5rem;font-size:15px;font-weight:600;line-height:1.7;}
+.ttitle{background:#4A4A4A;color:#fff;border-radius:8px;padding:.6rem 1.4rem;font-size:14px;font-weight:600;display:inline-block;margin-top:.5rem;}
+.card{background:var(--color-background-primary,#fff);border:.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
+.lbl{font-size:13px;color:var(--color-text-secondary,#666);margin-bottom:6px;}
+input[type=text]{width:100%;padding:10px 14px;border:1px solid var(--color-border-secondary,#ccc);border-radius:8px;font-size:15px;color:var(--color-text-primary,#222);background:var(--color-background-primary,#fff);outline:none;}
+input[type=text]:focus{border-color:#5B9BD5;box-shadow:0 0 0 3px rgba(91,155,213,.15);}
+.bp{display:block;width:100%;padding:11px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:#5B9BD5;color:#fff;margin-top:1rem;}
+.bs{display:block;width:100%;padding:11px;border-radius:8px;font-size:14px;cursor:pointer;border:.5px solid var(--color-border-secondary,#ccc);background:var(--color-background-secondary,#f5f5f5);color:var(--color-text-primary,#333);margin-top:.5rem;}
+.bo{display:block;width:100%;padding:11px;border-radius:8px;font-size:14px;cursor:pointer;border:1px solid #5B9BD5;background:transparent;color:#5B9BD5;margin-top:.5rem;}
+.bg2{display:block;width:100%;padding:13px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:#2e7d32;color:#fff;margin-top:.5rem;}
+.pbar{height:6px;background:var(--color-background-secondary,#eee);border-radius:4px;margin-bottom:1rem;overflow:hidden;}
+.pfill{height:100%;background:#5B9BD5;border-radius:4px;transition:width .4s;}
+.qnum{font-size:13px;color:var(--color-text-secondary,#888);margin-bottom:.5rem;}
+.qtxt{font-size:16px;font-weight:500;color:var(--color-text-primary,#222);margin-bottom:1.2rem;line-height:1.7;}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--color-border-tertiary,#e0e0e0);border-radius:8px;margin-bottom:8px;cursor:pointer;transition:all .15s;}
+.opt:hover{border-color:#5B9BD5;background:rgba(91,155,213,.06);}
+.opt.sel{border-color:#5B9BD5;background:rgba(91,155,213,.1);}
+.opt.ok{border-color:#2e7d32;background:rgba(46,125,50,.1);}
+.opt.no{border-color:#c62828;background:rgba(198,40,40,.08);}
+.okey{min-width:28px;height:28px;border-radius:50%;background:var(--color-background-secondary,#f0f0f0);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--color-text-secondary,#666);flex-shrink:0;}
+.opt.sel .okey{background:#5B9BD5;color:#fff;}
+.opt.ok .okey{background:#2e7d32;color:#fff;}
+.opt.no .okey{background:#c62828;color:#fff;}
+.otxt{font-size:14px;color:var(--color-text-primary,#222);line-height:1.6;padding-top:3px;}
+.nav{display:flex;gap:10px;margin-top:1.2rem;}
+.nav .bp,.nav .bs{margin:0;flex:1;display:flex;align-items:center;justify-content:center;}
+.rscore{font-size:42px;font-weight:700;text-align:center;color:#5B9BD5;}
+.rlbl{text-align:center;font-size:15px;color:var(--color-text-secondary,#888);margin-bottom:.5rem;}
+.rst{text-align:center;font-size:17px;font-weight:600;margin:.5rem 0 1rem;}
+.pass{color:#2e7d32;}.fail{color:#c62828;}
+.hidden{display:none;}
+.sec{animation:fi .3s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.oname{font-size:12px;color:#2e7d32;font-weight:600;margin-top:4px;}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<div class="app">
+  <div class="hdr">
+    <div class="logo-bar">
+      <div style="text-align:center">
+        <img id="imgL1" style="width:82px;height:82px;object-fit:contain" alt="MOPH"/>
+        <div class="oname">กรมวิทยาศาสตร์การแพทย์</div>
+      </div>
+      <img id="imgL2" style="height:72px;object-fit:contain" alt="MLSI"/>
+    </div>
+    <div class="ptitle">โครงการอบรมเชิงปฏิบัติการ<br>การพัฒนาศักยภาพบุคลากรเพื่อเพิ่มประสิทธิภาพในการปฏิบัติงาน<br>และเตรียมพร้อมรับการเปลี่ยนแปลง</div>
+    <div class="ttitle">ทักษะ Soft Skills ด้านภาวะผู้นำและการบริหารบุคคล</div>
+  </div>
+  <div id="sr" class="sec card">
+    <div style="font-size:17px;font-weight:600;color:var(--color-text-primary,#222);margin-bottom:1rem">ลงทะเบียนเข้าทำแบบทดสอบ</div>
+    <div class="lbl">ชื่อ</div>
+    <input type="text" id="fn" placeholder="กรอกชื่อ" style="margin-bottom:12px"/>
+    <div class="lbl" style="margin-top:8px">นามสกุล</div>
+    <input type="text" id="ln" placeholder="กรอกนามสกุล"/>
+    <div style="font-size:12px;color:var(--color-text-secondary,#888);margin-top:10px">แบบทดสอบมีทั้งหมด 10 ข้อ • ผ่านเกณฑ์ 6 ข้อขึ้นไป</div>
+    <button class="bp" onclick="startQ()">เริ่มทำแบบทดสอบ</button>
+  </div>
+  <div id="sq" class="sec hidden">
+    <div class="pbar"><div class="pfill" id="pf" style="width:10%"></div></div>
+    <div class="qnum" id="qn">ข้อที่ 1 / 10</div>
+    <div class="card">
+      <div class="qtxt" id="qt"></div>
+      <div id="oc"></div>
+      <div class="nav">
+        <button class="bs" id="bprev" onclick="prevQ()">ย้อนกลับ</button>
+        <button class="bp" id="bnext" onclick="nextQ()">ถัดไป</button>
+      </div>
+    </div>
+  </div>
+  <div id="sres" class="sec hidden">
+    <div class="card"><div id="rc"></div></div>
+  </div>
+</div>
+<script>
+(function(){
+let L1="",L2="";
+function loadB64(path,cb){fetch(path).then(r=>r.blob()).then(b=>{const rd=new FileReader();rd.onload=e=>cb(e.target.result);rd.readAsDataURL(b);}).catch(()=>cb(""));}
+let ld=0;
+function trySet(){ld++;if(ld>=2){document.getElementById('imgL1').src=L1;document.getElementById('imgL2').src=L2;}}
+loadB64("/mnt/user-data/uploads/1774928093222_image.png",d=>{L1=d;trySet();});
+loadB64("/mnt/user-data/uploads/1774928100457_image.png",d=>{L2=d;trySet();});
+
+const Qs=[
+  {q:'ข้อใดสะท้อน "VUCA World" ได้ชัดเจนที่สุด',o:['องค์กรมีแผนงานชัดเจนระยะยาว 10 ปี','เทคโนโลยีและรูปแบบธุรกิจเปลี่ยนแปลงเร็ว คาดการณ์ยาก','การทำงานมีขั้นตอนแน่นอนทุกอย่าง','ตลาดมีการแข่งขันต่ำ'],a:1},
+  {q:'องค์กรที่ "ไม่ปรับตัว" ตาม S-Curve จะมีความเสี่ยงอย่างไร',o:['เติบโตเร็วขึ้น','มีต้นทุนลดลง','เข้าสู่ช่วงเสื่อมถอย','มีนวัตกรรมเพิ่มขึ้น'],a:2},
+  {q:'ข้อใด "ไม่ใช่" ลักษณะขององค์กรสมัยใหม่',o:['ใช้ข้อมูลในการตัดสินใจ','ทำงานแบบบูรณาการร่วมกัน','ยึดติดกับโครงสร้างและวิธีการเดิม','พัฒนาทักษะบุคลากรอย่างต่อเนื่อง'],a:2},
+  {q:'หากงานหนึ่งมีขั้นตอนอนุมัติหลายลายเซ็น และทำให้ล่าช้า ควรใช้หลักการใดมากที่สุด',o:['Create','Eliminate','Enhance','Innovation'],a:1},
+  {q:'การนำ AI มาช่วยตรวจสอบความผิดปกติของผล Lab (QC) สะท้อนประโยชน์หลักด้านใด',o:['ลดจำนวนพนักงาน','เพิ่มความแม่นยำและคุณภาพงาน','เพิ่มขั้นตอนการทำงาน','ลดความสำคัญของข้อมูล'],a:1},
+  {q:'ข้อใดเป็นตัวอย่างของ Competency ที่เหมาะกับนักวิทยาศาสตร์การแพทย์',o:['ความสามารถในการขายสินค้า','การวิเคราะห์ข้อมูลเชิงชีวสารสนเทศ (Bioinformatics)','การจัดการสต็อกสินค้า','การทำบัญชี'],a:1},
+  {q:'แนวคิด 70:20:10 หากพนักงาน "เรียนรู้จากการลงมือทำจริง" จัดอยู่ในส่วนใด',o:['10%','20%','70%','100%'],a:2},
+  {q:'IDP ที่มีประสิทธิภาพควรมีลักษณะใดมากที่สุด',o:['ทำครั้งเดียวแล้วจบ','เน้นอบรมอย่างเดียว','เชื่อมโยงกับ Competency และเป้าหมายงาน','ใช้เหมือนกันทุกคน'],a:2},
+  {q:'หัวหน้าที่ส่งเสริม Collaboration ควรมีพฤติกรรมใด',o:['ตัดสินใจคนเดียวทั้งหมด','เปิดรับความคิดเห็นและสนับสนุนการทำงานเป็นทีม','เน้นการแข่งขันภายในทีม','มอบหมายงานโดยไม่สื่อสาร'],a:1},
+  {q:'ข้อใด "เชื่อมโยงถูกต้องที่สุด" ระหว่าง KPI และเป้าหมายองค์กร',o:['KPI = จำนวนพนักงาน','KPI = ตัวชี้วัดผลลัพธ์ที่สะท้อนความสำเร็จของงาน','KPI = ความรู้ของพนักงาน','KPI = เวลาการทำงาน'],a:1}
+];
+const K=['ก','ข','ค','ง'];
+let cur=0,ans=new Array(10).fill(null),uname='',rev=false;
+
+function show(id){['sr','sq','sres'].forEach(s=>document.getElementById(s).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+
+window.startQ=function(){
+  const fn=document.getElementById('fn').value.trim();
+  const ln=document.getElementById('ln').value.trim();
+  if(!fn||!ln){alert('กรุณากรอกชื่อและนามสกุล');return;}
+  uname=fn+' '+ln;show('sq');renderQ();
+};
+
+function renderQ(){
+  const q=Qs[cur];
+  document.getElementById('qn').textContent='ข้อที่ '+(cur+1)+' / 10';
+  document.getElementById('pf').style.width=((cur+1)/10*100)+'%';
+  document.getElementById('qt').textContent=q.q;
+  const c=document.getElementById('oc');c.innerHTML='';
+  q.o.forEach((op,i)=>{
+    const d=document.createElement('div');
+    let cl='opt';
+    if(rev){if(i===q.a)cl='opt ok';else if(ans[cur]===i)cl='opt no';}
+    else if(ans[cur]===i)cl='opt sel';
+    d.className=cl;
+    d.innerHTML='<div class="okey">'+K[i]+'</div><div class="otxt">'+op+'</div>';
+    if(!rev)d.onclick=()=>{ans[cur]=i;renderQ();};
+    c.appendChild(d);
+  });
+  document.getElementById('bprev').style.display=cur===0?'none':'flex';
+  document.getElementById('bnext').textContent=cur===9?(rev?'ดูผลคะแนน':'ส่งคำตอบ'):'ถัดไป';
+}
+
+window.nextQ=function(){
+  if(cur<9){cur++;renderQ();}
+  else{
+    if(!rev){
+      const u=ans.filter(a=>a===null).length;
+      if(u>0&&!confirm('คุณยังไม่ได้ตอบ '+u+' ข้อ ต้องการส่งคำตอบหรือไม่?'))return;
+      showRes();
+    }else showRes();
+  }
+};
+window.prevQ=function(){if(cur>0){cur--;renderQ();}};
+
+function showRes(){
+  let sc=0;ans.forEach((a,i)=>{if(a===Qs[i].a)sc++;});
+  const pass=sc>=6;
+  show('sres');
+  const rc=document.getElementById('rc');
+  rc.innerHTML='<div style="font-size:48px;text-align:center;margin-bottom:.5rem">'+(pass?'🏆':'📝')+'</div>'+
+  '<div class="rscore">'+sc+' / 10</div>'+
+  '<div class="rlbl">คะแนนที่ได้รับ</div>'+
+  '<div class="rst '+(pass?'pass':'fail')+'">'+(pass?'ผ่านการทดสอบ':'ไม่ผ่านการทดสอบ')+'</div>'+
+  '<div style="font-size:13px;color:var(--color-text-secondary,#888);text-align:center;margin-bottom:1rem">'+(pass?'ยินดีด้วย! คุณได้รับใบประกาศนียบัตรผ่านการอบรม':'คะแนนต่ำกว่าเกณฑ์ 6 ข้อ กรุณาทบทวนและลองใหม่อีกครั้ง')+'</div>'+
+  (pass?'<button class="bg2" onclick="dlCert('+sc+')">⬇ ดาวน์โหลดใบประกาศนียบัตร</button>':'')+
+  '<button class="bs" onclick="revA()">ตรวจสอบคำตอบ</button>'+
+  '<button class="bo" onclick="retry()">ทำแบบทดสอบใหม่</button>';
+}
+
+window.revA=function(){rev=true;cur=0;show('sq');renderQ();};
+window.retry=function(){ans=new Array(10).fill(null);cur=0;rev=false;show('sr');};
+
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+
+window.dlCert=function(sc){
+  const M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  const t=new Date();
+  const ds=t.getDate()+' '+M[t.getMonth()]+' '+(t.getFullYear()+543);
+  const cv=document.createElement('canvas');cv.width=1200;cv.height=780;
+  const ctx=cv.getContext('2d');
+
+  const drawCert=(i1,i2)=>{
+    // พื้นหลัง
+    ctx.fillStyle='#EBF5FB';ctx.fillRect(0,0,1200,780);
+    // กรอบ
+    ctx.strokeStyle='#3A7FBF';ctx.lineWidth=14;ctx.strokeRect(7,7,1186,766);
+    ctx.strokeStyle='#5B9BD5';ctx.lineWidth=2;ctx.strokeRect(20,20,1160,740);
+
+    // Header gradient
+    const hg=ctx.createLinearGradient(0,0,1200,0);hg.addColorStop(0,'#5B9BD5');hg.addColorStop(1,'#3A7FBF');
+    ctx.fillStyle=hg;ctx.fillRect(0,0,1200,145);
+    ctx.fillStyle='rgba(255,255,255,0.07)';
+    ctx.beginPath();ctx.arc(1150,72,90,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(50,72,65,0,Math.PI*2);ctx.fill();
+
+    // Header text
+    ctx.font='bold 36px Sarabun,Tahoma,sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';
+    ctx.fillText('ใบประกาศนียบัตร',600,66);
+    ctx.font='18px Sarabun,Tahoma,sans-serif';ctx.fillStyle='rgba(255,255,255,0.85)';
+    ctx.fillText('Certificate of Completion',600,96);
+    ctx.font='13px Sarabun,Tahoma,sans-serif';ctx.fillStyle='rgba(255,255,255,0.7)';
+    ctx.fillText('กรมวิทยาศาสตร์การแพทย์  •  Medical Life Sciences Institute',600,122);
+
+    // Logos
+    if(i1)ctx.drawImage(i1,38,148,115,115);
+    if(i2)ctx.drawImage(i2,1045,155,130,85);
+
+    // ชื่อผู้รับ
+    ctx.font='16px Sarabun,Tahoma,sans-serif';ctx.fillStyle='#5B9BD5';ctx.textAlign='center';
+    ctx.fillText('ขอมอบใบประกาศนียบัตรฉบับนี้ให้แก่',600,198);
+    ctx.font='bold 42px Sarabun,Tahoma,sans-serif';ctx.fillStyle='#1a2940';
+    ctx.fillText(uname,600,250);
+    ctx.strokeStyle='rgba(91,155,213,0.4)';ctx.lineWidth=1.5;ctx.setLineDash([6,4]);
+    ctx.beginPath();ctx.moveTo(160,263);ctx.lineTo(1040,263);ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.font='15px Sarabun,Tahoma,sans-serif';ctx.fillStyle='#555';
+    ctx.fillText('ได้สำเร็จการทดสอบความรู้ในโครงการอบรมเชิงปฏิบัติการ',600,298);
+
+    // กล่องชื่อโครงการ
+    const bg2=ctx.createLinearGradient(0,0,1200,0);bg2.addColorStop(0,'#5B9BD5');bg2.addColorStop(1,'#3A7FBF');
+    ctx.fillStyle=bg2;rr(ctx,100,315,1000,115,12);ctx.fill();
+    ctx.font='bold 21px Sarabun,Tahoma,sans-serif';ctx.fillStyle='#fff';
+    ctx.fillText('การพัฒนาศักยภาพบุคลากรเพื่อเพิ่มประสิทธิภาพในการปฏิบัติงาน',600,352);
+    ctx.fillText('และเตรียมพร้อมรับการเปลี่ยนแปลง',600,383);
+    ctx.font='14px Sarabun,Tahoma,sans-serif';ctx.fillStyle='rgba(210,234,255,0.92)';
+    ctx.fillText('หัวข้อ: ทักษะ Soft Skills ด้านภาวะผู้นำและการบริหารบุคคล',600,412);
+
+    // กล่องคะแนน
+    ctx.fillStyle='#fff';rr(ctx,395,448,410,74,10);ctx.fill();
+    ctx.strokeStyle='#5B9BD5';ctx.lineWidth=1.5;rr(ctx,395,448,410,74,10);ctx.stroke();
+    ctx.font='14px Sarabun,Tahoma,sans-serif';ctx.fillStyle='#888';
+    ctx.fillText('ผลการทดสอบ',600,474);
+    ctx.font='bold 27px Sarabun,Tahoma,sans-serif';ctx.fillStyle='#5B9BD5';
+    ctx.fillText('ได้ '+sc+' คะแนน จากคะแนนเต็ม 10',600,508);
+
+    // Footer
+    const fg=ctx.createLinearGradient(0,0,1200,0);fg.addColorStop(0,'#4A4A4A');fg.addColorStop(1,'#666');
+    ctx.fillStyle=fg;ctx.fillRect(0,694,1200,86);
+    ctx.font='15px Sarabun,Tahoma,sans-serif';ctx.fillStyle='rgba(255,255,255,0.9)';ctx.textAlign='center';
+    ctx.fillText('ออกให้ ณ วันที่ '+ds,600,728);
+    ctx.font='12px Sarabun,Tahoma,sans-serif';ctx.fillStyle='rgba(255,255,255,0.6)';
+    ctx.fillText('กรมวิทยาศาสตร์การแพทย์  •  Medical Life Sciences Institute',600,752);
+
+    // Download
+    const a=document.createElement('a');a.href=cv.toDataURL('image/png');
+    a.download='ใบประกาศ_'+uname+'.png';a.click();
+  };
+
+  let p1=null,p2=null,cnt=0;
+  const tryDraw=()=>{cnt++;if(cnt>=2)drawCert(p1,p2);};
+  if(L1){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{p1=im;tryDraw();};im.onerror=()=>tryDraw();im.src=L1;}else tryDraw();
+  if(L2){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{p2=im;tryDraw();};im.onerror=()=>tryDraw();im.src=L2;}else tryDraw();
+};
+})();
+</script>
